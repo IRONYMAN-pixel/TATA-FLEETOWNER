@@ -1,0 +1,299 @@
+/* ── Reset & base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  background: #f4f6fb;
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ── Header ───────────────────────────────────────────────── */
+.header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+  color: #fff;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+.brand-logo {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-weight: 900;
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+}
+.brand-tata { color: #e17055; }
+.brand-ev   { color: #00cec9; }
+.brand-sub  { font-size: 0.75rem; color: #a0aec0; margin-top: 2px; }
+
+.header-owner { display: flex; align-items: center; gap: 12px; }
+.owner-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e17055, #fdcb6e);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 1.1rem; color: #fff;
+}
+.owner-name  { font-weight: 600; font-size: 0.95rem; }
+.owner-meta  { font-size: 0.75rem; color: #a0aec0; margin-top: 2px; }
+
+/* ── Main content ─────────────────────────────────────────── */
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+  width: 100%;
+  flex: 1;
+}
+
+/* ── Hero section ─────────────────────────────────────────── */
+.hero-section {
+  background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+  border-radius: 20px;
+  padding: 36px 32px 28px;
+  color: #fff;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+}
+
+.hero-date {
+  font-size: 0.85rem;
+  opacity: 0.9;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+.hero-main  { text-align: center; margin: 12px 0 28px; }
+.hero-label { font-size: 0.95rem; opacity: 0.85; margin-bottom: 4px; }
+.hero-amount {
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1px;
+}
+.rupee { font-size: 0.55em; vertical-align: 0.25em; margin-right: 2px; }
+.hero-subtitle { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
+
+.hero-pills {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 14px;
+  padding: 12px 18px;
+  flex: 1;
+  min-width: 180px;
+  backdrop-filter: blur(4px);
+}
+.pill-green   { background: rgba(255,255,255,0.2); }
+.pill-blue    { background: rgba(9,132,227,0.35); }
+.pill-teal    { background: rgba(0,184,148,0.35); }
+.pill-icon    { font-size: 1.5rem; }
+.pill-label   { font-size: 0.75rem; opacity: 0.85; }
+.pill-value   { font-size: 1.1rem; font-weight: 700; margin-top: 2px; }
+
+/* ── Section titles ───────────────────────────────────────── */
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 16px;
+}
+
+/* ── Stat cards ───────────────────────────────────────────── */
+.stat-cards-section { margin-bottom: 28px; }
+.stat-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+}
+.stat-card {
+  border-radius: 16px;
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  transition: transform 0.18s;
+}
+.stat-card:hover { transform: translateY(-3px); }
+.stat-card-icon { font-size: 2rem; flex-shrink: 0; }
+.stat-card-label { font-size: 0.72rem; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-card-value { font-size: 1.25rem; font-weight: 800; margin: 2px 0; }
+.stat-card-sub   { font-size: 0.7rem; opacity: 0.8; }
+
+.card-orange  { background: linear-gradient(135deg, #e17055, #fdcb6e); }
+.card-purple  { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+.card-blue    { background: linear-gradient(135deg, #0984e3, #74b9ff); }
+.card-green   { background: linear-gradient(135deg, #00b894, #55efc4); }
+.card-teal    { background: linear-gradient(135deg, #00cec9, #81ecec); }
+.card-red     { background: linear-gradient(135deg, #d63031, #e17055); }
+
+/* ── Charts ───────────────────────────────────────────────── */
+.chart-section  { margin-bottom: 28px; }
+.chart-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 720px) { .chart-grid { grid-template-columns: 1fr; } }
+
+.chart-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 22px 18px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+.chart-title { font-size: 1rem; font-weight: 700; color: #2d3748; margin-bottom: 16px; }
+
+.chart-tooltip {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.tooltip-label { font-weight: 700; margin-bottom: 4px; color: #2d3748; }
+
+/* ── Vehicle table ────────────────────────────────────────── */
+.vehicle-section { margin-bottom: 28px; }
+.table-wrapper {
+  background: #fff;
+  border-radius: 16px;
+  overflow-x: auto;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+.vehicle-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.vehicle-table th {
+  background: #f8fafc;
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 700;
+  color: #718096;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.vehicle-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid #f0f4f8;
+  color: #2d3748;
+  vertical-align: middle;
+}
+.vehicle-table tr:last-child td { border-bottom: none; }
+.vehicle-table tr:hover td { background: #f8fafc; }
+
+.vehicle-id { font-family: monospace; font-size: 0.82rem; color: #718096; }
+.saving-cell { font-weight: 700; color: #00b894; font-size: 0.95rem; }
+.center { text-align: center; }
+
+/* Status badges */
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge-active   { background: #d4edda; color: #155724; }
+.badge-charging { background: #cce5ff; color: #004085; }
+.badge-idle     { background: #fff3cd; color: #856404; }
+
+/* Battery bar */
+.battery-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.battery-track {
+  flex: 1;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+  min-width: 80px;
+}
+.battery-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s;
+}
+.battery-pct { font-size: 0.78rem; font-weight: 600; width: 36px; flex-shrink: 0; }
+
+/* ── Eco panel ────────────────────────────────────────────── */
+.eco-section { margin-bottom: 28px; }
+.eco-card {
+  background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+  border-radius: 20px;
+  padding: 28px 30px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.eco-icon    { font-size: 3.5rem; flex-shrink: 0; }
+.eco-title   { font-size: 1.05rem; font-weight: 700; margin-bottom: 16px; color: #81ecec; }
+.eco-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  align-items: center;
+}
+.eco-metric  { text-align: center; padding: 0 24px; }
+.eco-value   { display: block; font-size: 1.6rem; font-weight: 800; color: #55efc4; }
+.eco-label   { font-size: 0.75rem; opacity: 0.8; margin-top: 2px; }
+.eco-divider { width: 1px; height: 48px; background: rgba(255,255,255,0.2); }
+.eco-note    { font-size: 0.8rem; opacity: 0.75; margin-top: 14px; line-height: 1.5; }
+
+/* ── Footer ───────────────────────────────────────────────── */
+.footer {
+  background: #1a1a2e;
+  color: #718096;
+  text-align: center;
+  padding: 16px;
+  font-size: 0.8rem;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .hero-section { padding: 24px 18px 20px; }
+  .main-content { padding: 16px 12px 32px; }
+  .pill { min-width: 140px; }
+  .eco-card { flex-direction: column; text-align: center; }
+  .eco-divider { width: 80%; height: 1px; }
+}
